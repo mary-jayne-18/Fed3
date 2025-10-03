@@ -1,0 +1,1609 @@
+/**************/
+/* CSS REMEDY */
+/**************/
+*,
+*::after,
+*::before {
+  box-sizing: border-box;
+}
+
+/*********************/
+/* CUSTOM PROPERTIES */
+/*********************/
+:root {
+  /* tekst & achtergrond */
+  --color-text: #000000;
+  --color-background: #ffffff;
+  --section-missie-background: #cbdceb;
+  --section-footer-background: #173f0d;
+  --cards-background: #e8f9ff;
+  --landing-background: #99e259;
+  --formulier-background: #722493;
+  --color-text-formulier: #ffffff;
+  --nav-background: #ffffff;
+
+  /*links*/
+  --link-color-footer: #ffffff; /* de kleur van links voor de groene ooter*/
+  --link-color-missie-section: #1c6ea4; /* de kleur van links voor de missie sectie footer*/
+
+  /*knoppen + states*/
+  --aanmelden-button: #ccc8c8;
+  --error-state: #ea3e0f;
+  --succes-state: #5ec416;
+  --border-radius-nieuwsbrief: 2em;
+  --nav-hover: #155986;
+
+  /*Lettertype + size*/
+  --font-family-base: "Montserrat", sans-serif; /*voor de p's*/
+  --font-family-header: "Alfa Slab One", serif; /*voor de koppen dus H1, H2, H3*/
+  --font-size-base: 0.84em; /*p*/
+  --font-size-h1: 1.5em;
+  --font-size-h2: 1.25em;
+  --font-size-h3: 0.9em;
+  --line-height-base: 1.2;
+  --nav-font-size: 1em;
+
+  /*font weights*/
+  --font-weight-bold: 300;
+  --font--weight-regualr: 400;
+
+  /*logo*/
+  --logo-size: 3em;
+
+  --spacing: 2em;
+
+  /*ipad responsivnes*/
+  --ipad-font-size-p: 0.9em;
+  --ipad-font-size-h1: 2.2em;
+  --ipad-font-size-h2: 1.4em;
+  --ipad-font-size-h3: 1em;
+
+  /*desktop responsivnes*/
+  --desktop-font-size-p: 0.95em;
+  --desktop-font-size-h1: 2.4em;
+  --desktop-font-size-h2: 1.8em;
+  --desktop-font-size-h3: 1.2em;
+
+  /*focus-state*/
+  --focus-state: #f0d964;
+}
+
+body {
+  margin: 0 auto;
+  padding: 0 1.2em;
+}
+
+/*********************/
+/* HEADER  */
+/*********************/
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background-color: #ffffff;
+  z-index: 1000; /*het menu blijft boven andere content*/
+  height: 5.8em;
+  width: 100vw;
+  margin-left: -1.2em;
+
+  border-bottom: 1px solid #b7b7b7;
+}
+
+header a:first-of-type img {
+  width: 125px;
+  height: 45px;
+  margin-left: 0.8em;
+}
+
+header button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+header button img {
+  width: 3.2em;
+  height: 3.2em;
+  margin-right: 0.8em;
+}
+
+header button:focus {
+  outline: 0.25em solid var(--focus-state);
+}
+
+
+
+/*********************/
+/* NAV */
+/*********************/
+nav {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  padding: 2rem;
+  translate: 100% 0;
+  transition: translate 0.4s ease-in-out;
+  background-color: var(--nav-background);
+}
+
+/*menu open*/
+nav.toonMenu {
+  translate: 0 0; /*menu komt te voorschijn*/
+}
+
+nav > button {
+  position: absolute;
+  top: 1.8em;
+  right: -0.1em;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2.3em;
+  padding-top: 5em;
+}
+
+nav a {
+  text-decoration: none;
+  font-family: var(--font-family-header);
+  font-size: var(--nav-font-size);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text);
+}
+
+nav a:hover {
+  color: #155986;
+  text-decoration: underline;
+}
+
+nav a:focus {
+  outline: 0.25em solid var(--focus-state);
+}
+
+
+/****************************************************************/
+/* styling voor de header als de browser minimaal 38em breed is */
+/****************************************************************/
+@media (min-width: 38em) {
+  header > a:first-of-type img {
+    width: 150px;
+    height: 48px;
+  }
+
+  header {
+    justify-content: space-between;
+  }
+
+  header button img {
+    width: 3.5em;
+    height: 3.5em;
+  }
+
+  nav ul {
+    gap: 2.5em;
+  }
+}
+
+
+
+/****************************************************************/
+/* styling voor de header als de browser minimaal 54em breed is */
+/*hamburger nog steeds zichtbaar*/
+/****************************************************************/
+@media (min-width: 54em) {
+  header > a:first-of-type img {
+    width: 180px;
+    height: 60px;
+  }
+
+  /*hamburger en mn kruisje weg*/
+  header > button {
+    display: none;
+  }
+
+  nav button {
+    display: none;
+  }
+
+  nav {
+    position: static;
+    translate: none;
+    transition: none;
+    background: #ffffff;
+    padding: 0;
+    display: flex;
+    flex-grow: 1;
+    padding-left: 2em;
+    padding-right: 2em;
+    justify-content: flex-end;
+  }
+
+  nav ul {
+    flex-direction: row;
+    gap: 2em;
+    padding: 0;
+    background: none;
+  }
+
+  nav li {
+    list-style: none;
+  }
+
+  nav a {
+    flex-direction: row;
+    font-size: 1.1em;
+  }
+  header > a:last-of-type {
+    flex-direction: row;
+  }
+}
+
+
+
+
+
+
+/*********************/
+/* INTRO BEN & JERRY'S */
+/*********************/
+
+main section:first-of-type {
+  text-align: start;
+}
+
+main section:first-of-type img {
+  display: block;
+  width: 100vw;
+  margin-left: -1.2em;
+  background-color: #77b254;
+  margin-top: 1.1em;
+}
+
+main section:first-of-type h1 {
+  font-family: var(--font-family-header);
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-bold);
+  margin-top: 1.2em;
+}
+
+main section:first-of-type p {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  margin-top: 1em;
+}
+
+/**********************************************************************************/
+/* styling voor de intro ben & jerry's als de browser minimaal 38em breed is (ipad)*/
+/**********************************************************************************/
+@media (min-width: 38em) {
+  main section:first-of-type {
+    text-align: start;
+  }
+
+  main section:first-of-type img {
+    display: block;
+    width: 100vw;
+    margin-left: -1.2em;
+    background-color: #77b254;
+    margin-top: 1.1em;
+  }
+
+  main section:first-of-type h1 {
+    font-family: var(--font-family-header);
+    font-size: var(--ipad-font-size-h1);
+    font-weight: var(--font-weight-bold);
+    margin-top: 1.2em;
+  }
+
+  main section:first-of-type p {
+    font-family: var(--font-family-base);
+    font-size: var(--ipad-font-size-p);
+    margin-top: 1em;
+    line-height: 1.6em;
+  }
+}
+
+/***************************************************************************************/
+/* styling voor de intro ben & jerry's als de browser minimaal 54em breed is (Desktop)*/
+/**************************************************************************************/
+@media (min-width: 54em) {
+  main section:first-of-type {
+    text-align: start;
+    background-color: #77b254;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "tekst image"; /*https://www.w3schools.com/cssref/pr_grid-template-areas.php*/
+    align-items: center;
+
+    width: 100vw;
+    margin-left: -1.2em;
+    padding-left: 1.5em;
+    padding-bottom: 4em;
+  }
+
+  main section:first-of-type h1,
+  main section:first-of-type p {
+    grid-area: tekst;
+    padding-right: 1.5em;
+  }
+
+  main section:first-of-type img {
+    display: block;
+    width: 800px;
+    height: 500px;
+    margin-top: 1.1em;
+  }
+
+  main section:first-of-type h1 {
+    font-family: var(--font-family-header);
+    font-size: var(--desktop-font-size-h1);
+    font-weight: var(--font-weight-bold);
+    margin-top: 1.2em;
+  }
+
+  main section:first-of-type p {
+    font-family: var(--font-family-base);
+    font-size: var(--desktop-font-size-p);
+    margin-top: 17em;
+  }
+}
+
+
+
+
+
+
+
+
+/*********************/
+/* PRODUCT SECTION */
+/*********************/
+
+/*titel sectie*/
+main section:nth-of-type(2) h2 {
+  font-size: var(--font-size-h2);
+  font-family: var(--font-family-header);
+  font-weight: var(--font-weight-bold);
+  margin-top: 2em;
+}
+
+main section:nth-of-type(2) p {
+  font-size: 0.7em;
+  font-family: var(--font-family-base);
+  margin-top: -1em;
+}
+
+/* Ul met grid*/
+main section:nth-of-type(2) ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1em;
+  list-style: none;
+  padding-left: 0;
+  padding-top: 0.6em;
+}
+
+/*producten*/
+main section:nth-of-type(2) li {
+  border-radius: 0.5em;
+  overflow: hidden;
+  transition: transform 0.4s ease;
+  padding: 1em;
+}
+
+/*link vult de hele card*/
+
+main section:nth-of-type(2) li a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+
+  transition: transform 0.4s ease;
+  cursor: pointer;
+}
+
+main section:nth-of-type(2) li:hover {
+  transform: scale(1.08);
+}
+
+/*focus*/
+main section:nth-of-type(2) li a:focus {
+  outline: 0.25em solid var(--focus-state);
+}
+
+/*afbeelding cards*/
+main section:nth-of-type(2) li img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 0.6em;
+  display: block;
+  background-color: var(--cards-background);
+}
+
+/*titel*/
+main section:nth-of-type(2) li a h3 {
+  font-family: var(--font-family-header);
+  font-size: var(--font-size-h3);
+  text-align: center;
+  font-weight: var(--font-weight-bold);
+  display: flex;
+  align-items: center;
+  margin-top: 1em;
+}
+
+/********************************************************************************/
+/* styling voor de product section als de browser minimaal 38em breed is (ipad)*/
+/*******************************************************************************/
+@media (min-width: 38em) {
+  main section:nth-of-type(2) p {
+    font-size: var(--ipad-font-size-p);
+    margin-top: -0.9em;
+  }
+
+  main section:nth-of-type(2) h2 {
+    font-size: var(--ipad-font-size-h2);
+  }
+
+  main section:nth-of-type(2) li h3 {
+    font-size: var(--ipad-font-size-h3);
+    font-family: var(--font-family-header);
+  }
+
+  main section:nth-of-type(2) ul {
+    grid-template-columns: repeat(3, 1fr);
+  } /*3 kolommen*/
+
+  main section:nth-of-type(2) li img {
+    height: 230px;
+    width: 230px;
+  }
+}
+
+/**********************************************************************************/
+/* styling voor de product section als de browser minimaal 54em breed is (Desktop)*/
+/**********************************************************************************/
+@media (min-width: 54em) {
+  main section:nth-of-type(2) h2 {
+    font-size: var(--desktop-font-size-h2);
+  }
+
+  main section:nth-of-type(2) p {
+    font-size: var(--desktop-font-size-p);
+    margin-top: -1em;
+    margin-bottom: 2em;
+  }
+
+  main section:nth-of-type(2) li a h3 {
+    font-size: var(--desktop-font-size-h3);
+    font-family: var(--font-family-header);
+  }
+
+  main section:nth-of-type(2) ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2em;
+  } /*3 kolommen*/
+
+  main section:nth-of-type(2) li img {
+    height: 500px;
+    width: 500px;
+  }
+}
+
+
+
+
+
+
+/*********************/
+/* VIDEO SECTION */
+/*********************/
+main section:nth-of-type(3) {
+  padding-bottom: 1em;
+  padding-top: 1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+main section:nth-of-type(3) iframe {
+  justify-content: center;
+  height: 200px;
+  width: 360px;
+  margin-top: 1em;
+  margin-bottom: 2em;
+}
+
+/********************************************************************************/
+/* styling voor de video section als de browser minimaal 54em breed is (ipad)*/
+/*******************************************************************************/
+@media (min-width: 38em) {
+  main section:nth-of-type(3) {
+    justify-content: center;
+  }
+
+  main section:nth-of-type(3) iframe {
+    height: 300px;
+    width: 500px;
+    margin-top: 2em;
+    margin-bottom: 3em;
+  }
+}
+
+/**********************************************************************************/
+/* styling voor de video section als de browser minimaal 54em breed is (Desktop)*/
+/**********************************************************************************/
+@media (min-width: 54em) {
+  main section:nth-of-type(3) {
+    justify-content: center;
+  }
+
+  main section:nth-of-type(3) iframe {
+    height: 400px;
+    width: 700px;
+    margin-top: 4em;
+    margin-bottom: 5em;
+  }
+}
+
+
+
+
+
+
+
+/*********************/
+/* MISSIE SECTION */
+/*********************/
+main section:nth-of-type(4) {
+  background-color: var(--section-missie-background);
+  width: 100%;
+  padding-bottom: 4em;
+  padding-left: 1em;
+  padding-right: 1em;
+  padding-top: 1em;
+  width: 100vw;
+  margin-left: -1.2em;
+}
+
+main section:nth-of-type(4) h2 {
+  font-family: var(--font-family-header);
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-bold);
+  padding-bottom: 1.1em;
+}
+
+/*artikel layout: afbeelding links, de tekst rechts*/
+main section:nth-of-type(4) article {
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing);
+  margin-bottom: var(--spacing);
+  align-items: flex-start;
+}
+
+/*afbeelding links*/
+main section:nth-of-type(4) article img {
+  width: 3em;
+  flex-shrink: 1;
+}
+
+/*div tekst komt reachts van de afbeelding*/
+
+main section:nth-of-type(4) article > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em; /*ruimte tussen de p, H3 en a*/
+}
+
+/*typografie*/
+main section:nth-of-type(4) article h3 {
+  font-family: var(--font-family-header);
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-bold);
+  margin: 0;
+}
+
+main section:nth-of-type(4) article p {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  margin: 0;
+}
+
+main section:nth-of-type(4) article a {
+  color: var(--link-color-missie-section);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font--weight-regualr);
+  display: inline-block;
+  transition: color 0.4s ease-in-out;
+}
+
+main section:nth-of-type(4) article a:hover {
+  color: black;
+  cursor: pointer;
+}
+
+/*focus state*/
+main section:nth-of-type(4) article a:focus {
+  outline: 0.25em solid var(--focus-state);
+}
+
+/*animatie*/
+@keyframes draai-animatie {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(180deg);
+  }
+}
+
+main section:nth-of-type(4) article img:hover {
+  animation: draai-animatie 1s;
+}
+
+/********************************************************************************/
+/* styling voor de missie section als de browser minimaal 54em breed is (ipad)*/
+/*******************************************************************************/
+@media (min-width: 38em) {
+  main section:nth-of-type(4) {
+    background-color: var(--section-missie-background);
+    width: 100vw;
+    padding-bottom: 2em;
+    padding-left: 1em;
+    padding-right: 1em;
+    padding-top: 1em;
+  }
+
+  main section:nth-of-type(4) article {
+    margin-top: 2em;
+  }
+
+  main section:nth-of-type(4) article p {
+    font-size: var(--ipad-font-size-p);
+  }
+
+  main section:nth-of-type(4) h2 {
+    font-size: var(--ipad-font-size-h2);
+  }
+
+  main section:nth-of-type(4) article h3 {
+    font-size: var(--ipad-font-size-h3);
+  }
+
+  main section:nth-of-type(4) article a {
+    font-size: var(--ipad-font-size-p);
+  }
+
+  main section:nth-of-type(4) article img {
+    width: 3.7em;
+  }
+}
+
+/**********************************************************************************/
+/* styling voor de missie section als de browser minimaal 54em breed is (Desktop)*/
+/**********************************************************************************/
+@media (min-width: 54em) {
+  main section:nth-of-type(4) {
+    background-color: var(--section-missie-background);
+    width: 100vw;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 2em;
+    padding-left: 2em;
+    padding-right: 2em;
+    padding-bottom: 9em;
+    padding-top: 5em;
+  }
+
+  main section:nth-of-type(4) article p {
+    font-size: var(--desktop-font-size-p);
+  }
+
+  main section:nth-of-type(4) > h2 {
+    font-size: var(--desktop-font-size-h2);
+    grid-column: 1 / -1;
+  }
+
+  main section:nth-of-type(4) article h3 {
+    font-size: var(--desktop-font-size-h3);
+  }
+
+  main section:nth-of-type(4) article a {
+    font-size: var(--desktop-font-size-p);
+  }
+
+  main section:nth-of-type(4) article img {
+    width: 8em;
+  }
+}
+
+
+
+
+
+
+/*********************/
+/* FORMULIER */
+/*********************/
+main section:last-of-type {
+  background-color: var(--formulier-background);
+  padding: 2em;
+  text-align: center;
+  margin-top: 2em;
+  width: 100vw;
+  margin-left: -1.2em;
+}
+
+main section:last-of-type h2 {
+  font-family: var(--font-family-header);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-formulier);
+  letter-spacing: 0.1em;
+}
+
+main section:last-of-type p {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  color: var(--color-text-formulier);
+}
+
+/*formulier styling*/
+form {
+  display: grid;
+  gap: 1em;
+  margin: 0 auto;
+}
+
+/*labels*/
+form label {
+  text-align: left;
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-base);
+  color: var(--color-text-formulier);
+}
+
+/* de input*/
+form input {
+  border: solid 0.25em #ffffff;
+  padding: 0.7em;
+  outline: none;
+  border-radius: var(--border-radius-nieuwsbrief);
+}
+
+form input:focus {
+  outline: 0.2em solid #f0d964;
+  outline-offset: 0.15em;
+}
+
+/*valid is groen*/
+form input:not(:placeholder-shown):valid {
+  border-color: var(--succes-state);
+  outline-color: var(--succes-state);
+}
+
+/*invalid wordt rood*/
+form input:not(:placeholder-shown):invalid {
+  border-color: var(--error-state);
+  outline-color: var(--error-state);
+}
+
+/*de knop (lijkt uitgeschakeld)*/
+form button {
+  background-color: var(--aanmelden-button);
+  padding: 0.9em;
+  border: none;
+  cursor: not-allowed;
+  border-radius: var(--border-radius-nieuwsbrief);
+  margin-top: 1.5em;
+  font-family: var(--font-family-base);
+  transition: background-color 0.6s ease, color 0.6s ease;
+}
+
+form button:focus {
+  outline: 0.2em solid #f0d964;
+  outline-offset: 0.15em;
+}
+
+/*wanneer het formulier geldig is*/
+form:valid button {
+  background-color: var(--succes-state);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+/*hover state zzodra het formulier geldig is*/
+form:valid button:hover {
+  background-color: #f0d964;
+}
+/*Bron voor het formulier : https://youtu.be/awNYtIAu6pI?feature=shared*/
+
+/********************************************************************************/
+/* styling voor het formulier als de browser minimaal 38em breed is (ipad)*/
+/*******************************************************************************/
+@media (min-width: 38em) {
+  form {
+    max-width: 30em;
+  }
+
+  main section:last-of-type {
+    padding-bottom: 3.5em;
+  }
+
+  main section:last-of-type h2 {
+    font-size: var(--ipad-font-size-h2);
+  }
+
+  main section:last-of-type p {
+    font-size: var(--ipad-font-size-p);
+  }
+
+  /*labels*/
+  form label {
+    font-size: var(--ipad-font-size-p);
+  }
+}
+
+/**********************************************************************************/
+/* styling voor het formulier als de browser minimaal 54em breed is (Desktop)*/
+/**********************************************************************************/
+@media (min-width: 54em) {
+  main section:last-of-type {
+    width: 50em;
+    margin: auto;
+    margin-top: 5em;
+    border-radius: 1em;
+    margin-bottom: 5em;
+  }
+
+  main section:last-of-type h2 {
+    font-size: var(--desktop-font-size-h2);
+  }
+
+  main section:last-of-type p {
+    font-size: var(--desktop-font-size-p);
+  }
+
+  /*labels*/
+  form label {
+    font-size: var(--desktop-font-size-p);
+  }
+}
+
+
+
+
+
+
+/*********************/
+/* FOOTER */
+/*********************/
+footer {
+  background-color: var(--section-footer-background);
+  text-align: left;
+  justify-content: left;
+  padding: 1em;
+  margin-top: 2em;
+  width: 100vw;
+  margin-left: -1.2em;
+}
+
+/*ruimte tussen de sections*/
+footer section {
+  margin-bottom: 2em;
+}
+
+footer h3 {
+  font-family: var(--font-family-header);
+  font-size: var(--font-size-header);
+  font-weight: var(--font-weight-bold);
+  color: var(--link-color-footer);
+}
+
+footer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+footer a {
+  text-decoration: none;
+  color: var(--link-color-footer);
+  font-size: var(--font-size-base);
+  font-family: var(--font-family-base);
+  line-height: 2em;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/*focus state*/
+footer a:focus {
+  outline: 0.25em solid var(--focus-state);
+}
+
+/********************************************************************************/
+/* styling voor de footer als de browser minimaal 38em breed is (ipad)*/
+/*******************************************************************************/
+@media (min-width: 38em) {
+  footer h3 {
+    font-size: var(--ipad-font-size-h3);
+    font-weight: var(--font-weight-bold);
+  }
+
+  footer a {
+    font-size: var(--ipad-font-size-p);
+    line-height: 2em;
+  }
+}
+
+/**********************************************************************************/
+/* styling voor de footer als de browser minimaal 54em breed is (Desktop)*/
+/**********************************************************************************/
+@media (min-width: 54em) {
+  footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-top: 3em;
+    padding-bottom: 3em;
+    padding-left: 3%;
+    padding-right: 3em;
+  }
+
+  footer h3 {
+    font-size: var(--desktop-font-size-h3);
+    font-weight: var(--font-weight-bold);
+  }
+
+  footer a {
+    font-size: var(--desktop-font-size-p);
+    line-height: 2em;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+/*********************/
+/* PAGINA 2 IJSFABRIEK */
+/*********************/
+
+/*********************/
+/* intro*/
+/*********************/
+main.ijsfabriek section:nth-of-type(1) {
+  text-align: left;
+}
+
+main.ijsfabriek section:nth-of-type(1) img {
+  background-color: transparent;
+  display: block;
+  width: 100vw;
+}
+
+main.ijsfabriek section:nth-of-type(1) h1 {
+  font-family: var(--font-family-header);
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-bold);
+  margin-top: 1.2em;
+}
+
+main.ijsfabriek section:nth-of-type(1) p {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  margin-top: 1.5em;
+}
+
+/********************************************************************************/
+/* styling voor de intro ijsfabriek als de browser minimaal 38em breed is (ipad)*/
+/*******************************************************************************/
+@media (min-width: 38em) {
+  main.ijsfabriek section:nth-of-type(1) {
+    text-align: left;
+  }
+
+  main.ijsfabriek section:nth-of-type(1) img {
+    background-color: transparent;
+    display: block;
+    width: 100vw;
+    margin-left: -1.2em;
+  }
+
+  main.ijsfabriek section:nth-of-type(1) h1 {
+    font-family: var(--font-family-header);
+    font-size: var(--ipad-font-size-h1);
+    font-weight: var(--font-weight-bold);
+    margin-top: 1.2em;
+  }
+
+  main.ijsfabriek section:nth-of-type(1) p {
+    font-family: var(--font-family-base);
+    font-size: var(--ipad-font-size-p);
+    margin-top: 1.5em;
+  }
+}
+
+/**********************************************************************************/
+/* styling voor de intro ijsfabriek als de browser minimaal 54em breed is (Desktop)*/
+/**********************************************************************************/
+@media (min-width: 54em) {
+  main.ijsfabriek section:nth-of-type(1) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+    align-items: center;
+    background-color: transparent;
+    padding: 2em 1em;
+  }
+
+  main.ijsfabriek section:nth-of-type(1) h1 {
+    max-width: 48rem;
+    font-family: var(--font-family-header);
+    font-size: var(--desktop-font-size-h1);
+    font-weight: var(--font-weight-bold);
+    margin-top: 1.2em;
+  }
+
+  main.ijsfabriek section:nth-of-type(1) p {
+    font-family: var(--font-family-base);
+    font-size: var(--desktop-font-size-p);
+    margin-top: 1.5em;
+    max-width: 48rem;
+  }
+
+  main.ijsfabriek section:nth-of-type(1) img {
+    width: 750px;
+    height: auto;
+  }
+}
+
+
+
+
+
+/*********************/
+/* video*/
+/*********************/
+
+main.ijsfabriek section:nth-of-type(2) {
+  padding-bottom: 1em;
+  padding-top: 1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+main.ijsfabriek section:nth-of-type(2) iframe {
+  justify-content: center;
+  width: 750px;
+  height: 200px;
+}
+
+/********************************************************************************/
+/* styling voor de video als de browser minimaal 38em breed is (ipad)*/
+/*******************************************************************************/
+@media (min-width: 38em) {
+  main.ijsfabriek section:nth-of-type(2) {
+    padding-bottom: 1em;
+    padding-top: 1em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 3em;
+  }
+
+  main.ijsfabriek section:nth-of-type(2) iframe {
+    justify-content: center;
+    width: 600px;
+    height: 350px;
+  }
+}
+
+/**********************************************************************************/
+/* styling voor de vidoe als de browser minimaal 54em breed is (Desktop)*/
+/**********************************************************************************/
+@media (min-width: 54em) {
+  main.ijsfabriek section:nth-of-type(2) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 1em;
+    padding-bottom: 1em;
+  }
+
+  main.ijsfabriek section:nth-of-type(2) iframe {
+    justify-content: center;
+    height: auto;
+    width: 750px;
+    aspect-ratio: 16/9;
+  }
+}
+
+
+
+
+/*********************/
+/* afbeelding kaart*/
+/*********************/
+
+main.ijsfabriek section:nth-of-type(3) img {
+  justify-content: center;
+  height: 200px;
+  width: 360px;
+  margin-top: 2em;
+}
+
+/********************************************************************************/
+/* styling voor de afbeelding kaart als de browser minimaal 38em breed is (ipad)*/
+/*******************************************************************************/
+@media (min-width: 38em) {
+  main.ijsfabriek section:nth-of-type(3) img {
+    justify-content: center;
+    height: 350px;
+    width: 600px;
+    margin-top: 2em;
+  }
+}
+
+/**********************************************************************************/
+/* styling voor de afbeelding kaart als de browser minimaal 54em breed is (Desktop)*/
+/**********************************************************************************/
+@media (min-width: 54em) {
+  main.ijsfabriek section:nth-of-type(3) img {
+    justify-content: center;
+    height: auto;
+    width: 750px;
+    margin-top: 2em;
+  }
+}
+
+
+
+/*********************/
+/* werken bij sectie*/
+/*********************/
+
+main.ijsfabriek section:nth-of-type(4) {
+  background-color: transparent;
+  margin-top: 2em;
+}
+
+main.ijsfabriek section:nth-of-type(4) h2 {
+  font-family: var(--font-family-header);
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-bold);
+}
+
+main.ijsfabriek section:nth-of-type(4) p {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font--weight-regualr);
+  margin-top: -2em;
+}
+
+/********************************************************************************/
+/* styling voor werken bij sectie als de browser minimaal 38em breed is (ipad)*/
+/*******************************************************************************/
+@media (min-width: 38em) {
+  main.ijsfabriek section:nth-of-type(4) {
+    background-color: transparent;
+    margin-top: 2em;
+    max-width: 48rem;
+    margin-left: 0.5em;
+    margin-right: auto;
+    text-align: left;
+  }
+
+  main.ijsfabriek section:nth-of-type(4) h2 {
+    font-family: var(--font-family-header);
+    font-size: var(--ipad-font-size-h2);
+    font-weight: var(--font-weight-bold);
+  }
+
+  main.ijsfabriek section:nth-of-type(4) p {
+    font-family: var(--font-family-base);
+    font-size: var(--desktop-font-size-p);
+    font-weight: var(--font--weight-regualr);
+    margin: 0;
+  }
+}
+
+/**********************************************************************************/
+/* styling voor werken bij sectie als de browser minimaal 54em breed is (Desktop)*/
+/**********************************************************************************/
+@media (min-width: 54em) {
+  main.ijsfabriek section:nth-of-type(4) {
+    background-color: transparent;
+    margin-top: 2em;
+    text-align: left;
+    display: block;
+
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 48rem;
+  }
+
+  main.ijsfabriek section:nth-of-type(4) h2 {
+    font-family: var(--font-family-header);
+    font-size: var(--desktop-font-size-h2);
+    font-weight: var(--font-weight-bold);
+  }
+
+  main.ijsfabriek section:nth-of-type(4) p {
+    font-family: var(--font-family-base);
+    font-size: var(--desktop-font-size-p);
+    font-weight: var(--font--weight-regualr);
+    width: 100%;
+    margin-top: -3em;
+  }
+}
+
+
+
+
+
+/*********************/
+/* artikelen*/
+/*********************/
+
+/*titel sectie*/
+main.ijsfabriek section:nth-of-type(5) h2 {
+  font-size: var(--font-size-h2);
+  font-family: var(--font-family-header);
+  font-weight: var(--font-weight-bold);
+  margin-top: 2em;
+}
+
+/* Ul met grid*/
+main.ijsfabriek section:nth-of-type(5) ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1em;
+  list-style: none;
+  padding-left: 0;
+  padding-top: 0.6em;
+}
+
+/*artikelen*/
+main.ijsfabriek section:nth-of-type(5) li {
+  border-radius: 0.5em;
+  overflow: hidden;
+  transition: transform 0.4s ease;
+}
+
+main.ijsfabriek section:nth-of-type(5) li a {
+  display: block;
+  flex-direction: column;
+  text-decoration: none;
+
+  color: inherit;
+  font-family: var(--font-family-base);
+  font-weight: var(--font--weight-regualr);
+  transition: color 0.3s ease;
+  cursor: pointer;
+  padding: 0.5em;
+}
+
+main.ijsfabriek section:nth-of-type(5) li a:focus {
+  outline: 0.25em solid var(--focus-state);
+  outline-offset: -0.25em; /*nu kan ik het focus vlak wel zien*/
+}
+
+main.ijsfabriek section:nth-of-type(5) li:hover {
+  transform: scale(1.08);
+}
+
+/*afbeelding cards*/
+main.ijsfabriek section:nth-of-type(5) li img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 0.6em;
+  display: block;
+}
+
+main.ijsfabriek section:nth-of-type(5) li a h3 {
+  font-family: var(--font-family-header);
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-bold);
+}
+
+/********************************************************************************/
+/* styling voor artikelen als de browser minimaal 38em breed is (ipad)*/
+/*******************************************************************************/
+@media (min-width: 38em) {
+  main.ijsfabriek section:nth-of-type(5) h2 {
+    font-size: var(--ipad-font-size-h2);
+    font-family: var(--font-family-header);
+    font-weight: var(--font-weight-bold);
+    margin-top: 2em;
+    max-width: 48rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  main.ijsfabriek section:nth-of-type(5) ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 48rem;
+    margin: 0 auto;
+    justify-content: center;
+    list-style: none;
+    padding-left: 0;
+    padding-top: 0.6em;
+  }
+
+  /*afbeelding cards*/
+  main.ijsfabriek section:nth-of-type(5) li img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 0.6em;
+    display: block;
+  }
+
+  main.ijsfabriek section:nth-of-type(5) li a h3 {
+    font-family: var(--font-family-header);
+    font-size: var(--ipad-font-size-h3);
+    font-weight: var(--font-weight-bold);
+    text-align: left;
+  }
+
+  main.ijsfabriek section:nth-of-type(5) li a {
+    transition: color 0.3s ease;
+  }
+}
+
+/**********************************************************************************/
+/* styling voor artikelen als de browser minimaal 54em breed is (Desktop)*/
+/**********************************************************************************/
+@media (min-width: 54em) {
+  main.ijsfabriek section:nth-of-type(5) h2 {
+    font-size: var(--desktop-font-size-h2);
+    font-family: var(--font-family-header);
+    font-weight: var(--font-weight-bold);
+    margin-top: 2em;
+    text-align: left;
+    max-width: 75rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  main.ijsfabriek section:nth-of-type(5) ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3em;
+    justify-content: center;
+    max-width: 75rem;
+    margin: 0 auto;
+    list-style: none;
+    padding-left: 0;
+    padding-top: 0.6em;
+  }
+
+  /*afbeelding cards*/
+  main.ijsfabriek section:nth-of-type(5) li img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 0.6em;
+    display: block;
+  }
+
+  main.ijsfabriek section:nth-of-type(5) li a h3 {
+    font-family: var(--font-family-header);
+    font-size: var(--desktop-font-size-h3);
+    font-weight: var(--font-weight-bold);
+    text-align: left;
+  }
+
+  main.ijsfabriek section:nth-of-type(5) li a {
+    transition: color 0.3s ease;
+  }
+}
+
+
+
+
+
+/*********************/
+/* missie section*/
+/*********************/
+main.ijsfabriek section:nth-of-type(6) {
+  background-color: var(--section-missie-background);
+  padding-bottom: 4em;
+  padding-left: 1em;
+  padding-right: 1em;
+  padding-top: 1em;
+  width: 100vw;
+  margin-left: -1.2em;
+  text-align: left;
+}
+
+main.ijsfabriek section:nth-of-type(6) h2 {
+  font-family: var(--font-family-header);
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-bold);
+  padding-bottom: 1.1em;
+  color: var(--color-text);
+  letter-spacing: normal;
+}
+
+/*artikel layout: afbeelding links, de tekst rechts*/
+main.ijsfabriek section:nth-of-type(6) article {
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing);
+  margin-bottom: var(--spacing);
+  align-items: flex-start;
+}
+
+/*afbeelding links*/
+main.ijsfabriek section:nth-of-type(6) article img {
+  width: 3em;
+  flex-shrink: 1;
+}
+
+/*div tekst komt reachts van de afbeelding*/
+
+main.ijsfabriek section:nth-of-type(6) article > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em; /*ruimte tussen de p, H3 en a*/
+}
+
+/*typografie*/
+main.ijsfabriek section:nth-of-type(6) article h3 {
+  font-family: var(--font-family-header);
+  font-size: var(--font-size-h3);
+  font-weight: var(--font-weight-bold);
+  margin: 0;
+}
+
+main.ijsfabriek section:nth-of-type(6) article p {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  margin: 0;
+  color: var(--color-text);
+}
+
+main.ijsfabriek section:nth-of-type(6) article a {
+  color: var(--link-color-missie-section);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font--weight-regualr);
+  display: inline-block;
+  transition: color 0.4s ease-in-out;
+}
+
+main.ijsfabriek section:nth-of-type(6) article a:hover {
+  color: black;
+  cursor: pointer;
+}
+
+/*focus state*/
+main.ijsfabriek section:nth-of-type(6) article a:focus {
+  outline: 0.25em solid var(--focus-state);
+}
+
+/*animatie*/
+@keyframes draai-animatie {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(180deg);
+  }
+}
+
+main.ijsfabriek section:nth-of-type(6) article img:hover {
+  animation: draai-animatie 1s;
+}
+
+/********************************************************************************/
+/* styling voor missie sectie als de browser minimaal 38em breed is (ipad)*/
+/*******************************************************************************/
+@media (min-width: 38em) {
+  main.ijsfabriek section:nth-of-type(6) {
+    background-color: var(--section-missie-background);
+    width: 100vw;
+    padding-bottom: 2em;
+    padding-left: 1em;
+    padding-right: 1em;
+    padding-top: 1em;
+  }
+
+  main.ijsfabriek section:nth-of-type(6) article {
+    margin-top: 2em;
+  }
+
+  main.ijsfabriek section:nth-of-type(6) article p {
+    font-size: var(--ipad-font-size-p);
+  }
+
+  main.ijsfabriek section:nth-of-type(6) h2 {
+    font-size: var(--ipad-font-size-h2);
+  }
+
+  main.ijsfabriek section:nth-of-type(6) article h3 {
+    font-size: var(--ipad-font-size-h3);
+  }
+
+  main.ijsfabriek section:nth-of-type(6) article a {
+    font-size: var(--ipad-font-size-p);
+  }
+
+  main.ijsfabriek section:nth-of-type(6) article img {
+    width: 3.7em;
+  }
+}
+
+/**********************************************************************************/
+/* styling voor missie sectie als de browser minimaal 54em breed is (Desktop)*/
+/**********************************************************************************/
+@media (min-width: 54em) {
+  main.ijsfabriek section:nth-of-type(6) {
+    background-color: var(--section-missie-background);
+    width: 100vw;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 2em;
+    padding-left: 2em;
+    padding-right: 2em;
+    padding-bottom: 9em;
+    padding-top: 5em;
+  }
+
+  main.ijsfabriek section:nth-of-type(6) article p {
+    font-size: var(--desktop-font-size-p);
+    font-family: var(--font-family-base);
+  }
+
+  main.ijsfabriek section:nth-of-type(6) > h2 {
+    font-size: var(--desktop-font-size-h2);
+    grid-column: 1 / -1;
+  }
+
+  main.ijsfabriek section:nth-of-type(6) article h3 {
+    font-size: var(--desktop-font-size-h3);
+  }
+
+  main.ijsfabriek section:nth-of-type(6) article a {
+    font-size: var(--desktop-font-size-p);
+  }
+
+  main.ijsfabriek section:nth-of-type(6) article img {
+    width: 8em;
+  }
+}
